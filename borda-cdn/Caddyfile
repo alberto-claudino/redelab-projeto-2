@@ -1,0 +1,47 @@
+{
+	persist_config off
+	auto_https disable_redirects
+	skip_install_trust
+	servers {
+		protocols h1 h2
+	}
+}
+
+(laboratorio) {
+	bind 127.0.0.1
+	tls internal
+	log
+	basic_auth {
+		aluno {$CDN_PASSWORD_HASH}
+	}
+
+	handle /origem/aula.mp4 {
+		rewrite * /aula.mp4
+		reverse_proxy 127.0.0.1:8000 {
+			header_up -Authorization
+			header_down Cache-Control "no-store"
+		}
+	}
+
+	handle /aula.mp4 {
+		header {
+			Cache-Control "public, max-age=60"
+			X-Servidor-Borda "Edge-Recife-01"
+			match status 200 304
+		}
+		reverse_proxy 127.0.0.1:8000 {
+			header_up -Authorization
+		}
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:8000 {
+			header_up -Authorization
+			header_down Cache-Control "no-store"
+		}
+	}
+}
+
+https://cdn.poli.upe.br:8443, https://localhost:8443 {
+	import laboratorio
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101724">
+  <title>RedeLab | Streaming Acadêmico</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="player.html"><span class="brand-symbol" aria-hidden="true">▶</span>Rede<span>Lab</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="player.html" aria-current="page">Laboratório</a>
+        <a href="aula_dns_cache.html">Simulador DNS <span aria-hidden="true">↗</span></a>
+      </nav>
+      <span class="label connection" id="connection"><i></i> Verificando conexão</span>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <p class="eyebrow">PROJETO 2 <span> / </span> REDES DE COMPUTADORES 2</p>
+      <h1>Streaming acadêmico<span>.</span></h1>
+      <p>Compare a entrega pela origem e pela borda da CDN. Meça o tempo, inspecione os cabeçalhos e observe o cache HTTP em ação.</p>
+    </div>
+
+    <section class="topology" aria-label="Topologia do laboratório">
+      <div><span class="node-symbol" aria-hidden="true">▣</span><span><strong>Navegador</strong><small>Arquivo hosts · 127.0.0.1</small></span></div>
+      <span class="link-line" aria-hidden="true"><b>HTTPS</b>→</span>
+      <div><span class="node-symbol" aria-hidden="true">◇</span><span><strong>Borda CDN</strong><small>Caddy · porta 8443</small></span></div>
+      <span class="link-line" aria-hidden="true"><b>HTTP</b>→</span>
+      <div><span class="node-symbol" aria-hidden="true">▤</span><span><strong>Servidor de origem</strong><small>Python · porta 8000</small></span></div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel media" aria-labelledby="media-heading">
+        <div class="panel-head">
+          <div><p class="eyebrow">PLAYER DE TESTE</p><h2 id="media-heading">Do servidor à tela</h2></div>
+          <span class="label">MP4</span>
+        </div>
+        <div class="screen">
+          <video id="video" controls playsinline preload="none" poster="banner.jpg" aria-label="Vídeo didático Do servidor à tela"></video>
+        </div>
+        <div class="actions" aria-label="Testes de download">
+          <button id="edge" class="primary"><span aria-hidden="true">↓</span> Baixar via CDN</button>
+          <button id="origin"><span aria-hidden="true">↓</span> Baixar via origem</button>
+          <button id="validate" disabled><span aria-hidden="true">↻</span> Revalidar (304)</button>
+        </div>
+        <p class="hint" id="instructions" aria-live="polite">Clique duas vezes em “Baixar via CDN” em até 60 segundos para testar o cache.</p>
+      </section>
+
+      <section class="panel telemetry" aria-labelledby="measure-heading">
+        <div class="panel-head">
+          <div><p class="eyebrow">INSPEÇÃO HTTP</p><h2 id="measure-heading">Última requisição</h2></div>
+          <span class="label" id="result">Aguardando</span>
+        </div>
+        <dl class="metrics">
+          <div><dt>Tempo total</dt><dd id="duration">—</dd></div>
+          <div><dt>Status HTTP</dt><dd id="status">—</dd></div>
+          <div><dt>Corpo recebido*</dt><dd id="payload">—</dd></div>
+        </dl>
+        <div class="headers">
+          <h3>Cabeçalhos da resposta</h3>
+          <p id="empty-headers">Os cabeçalhos aparecem após o primeiro teste.</p>
+          <dl id="headers" aria-label="Cabeçalhos da resposta HTTP"></dl>
+        </div>
+        <p class="hint">*Bytes entregues ao player, inclusive quando vierem do cache. No 304 explícito, o corpo é vazio.</p>
+      </section>
+    </div>
+
+    <section class="panel history" aria-labelledby="history-heading">
+      <div class="panel-head"><div><p class="eyebrow">COMPARAÇÃO</p><h2 id="history-heading">Histórico de testes</h2></div>
+        <div class="history-actions"><button id="reset">Novo ensaio</button><button id="export" disabled>Exportar CSV</button></div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Horário</th><th scope="col">Cenário</th><th scope="col">Status</th><th scope="col">Tempo</th><th scope="col">Rede (bytes)</th></tr></thead><tbody id="history"><tr><td colspan="5">Nenhum teste registrado.</td></tr></tbody></table></div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>UPE · Escola Politécnica de Pernambuco</span><span>Laboratório de CDN, cache HTTP e DNS local</span></footer>
+</body>
+</html>
